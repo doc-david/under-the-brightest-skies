@@ -106,7 +106,7 @@ function TractMap(el, opts) {
 const EV = [
   { label: "Sleep problems", est: 1.19, lo: 1.11, hi: 1.29, cmp: "most vs. least outdoor light", src: "Xu et al. 2023, review of 7 studies", grp: "mind" },
   { label: "Depression", est: 1.10, lo: 1.04, hi: 1.17, cmp: "most vs. least outdoor light", src: "Deprato et al. 2025, review of 19 studies", grp: "mind" },
-  { label: "Obesity", est: 1.23, lo: 1.14, hi: 1.32, cmp: "most vs. least light, indoors and out", src: "Xu et al. 2024, 9 studies", grp: "body" },
+  { label: "Obesity", est: 1.23, lo: 1.14, hi: 1.32, cmp: "most vs. least light, indoors and out", src: "Xu et al. 2024, 9 studies", grp: "body", note: "Mixes indoor and outdoor light" },
   { label: "Breast cancer", est: 1.12, lo: 1.06, hi: 1.18, cmp: "most vs. least outdoor light", src: "Lai et al. 2021, review of 14 studies", grp: "body" }
 ];
 const pct = v => "+" + Math.round((v - 1) * 100) + "%";
@@ -124,13 +124,13 @@ function Forest(el) {
     EV.forEach((d, i) => {
       const mind = d.grp === "mind", hot = step === 3 ? !mind : mind, col = step === 0 ? C.sat : step === 1 ? C.star : hot ? C.sodium : C.sat;   // step 3 (the fourth card) turns the highlight to obesity and breast cancer
       const cy = i * rowH + (narrow ? rowH * 0.66 : rowH / 2), row = g.append("g").attr("opacity", step === 0 ? 0.6 : step === 1 || hot ? 1 : 0.45);
-      if (narrow) { const t = row.append("text").attr("class", "lbl-strong halo").attr("x", 0).attr("y", cy - 20).text(d.label); if (d.per) t.append("tspan").attr("class", "lbl").attr("font-weight", 400).text(", " + d.cmp); }
+      if (narrow) { const t = row.append("text").attr("class", "lbl-strong halo").attr("x", 0).attr("y", cy - 20).text(d.label); if (d.per) t.append("tspan").attr("class", "lbl").attr("font-weight", 400).text(", " + d.cmp); if (step >= 3 && d.note) t.append("tspan").attr("class", "lbl").attr("font-weight", 400).text(", " + d.note.toLowerCase()); }
       else { row.append("text").attr("class", "lbl-strong").attr("x", -16).attr("y", d.per ? cy - 2 : cy + 5).attr("text-anchor", "end").style("font-size", fs(14)).text(d.label); if (d.per) row.append("text").attr("class", "lbl").attr("x", -16).attr("y", cy + 15).attr("text-anchor", "end").style("font-size", fs(12)).text(d.cmp); }
       row.append("line").attr("x1", x(d.lo)).attr("x2", x(d.hi)).attr("y1", cy).attr("y2", cy).attr("stroke", col).attr("stroke-width", 2.5).attr("stroke-linecap", "round");
       if (d.per) row.append("rect").attr("x", x(d.est) - 6).attr("y", cy - 6).attr("width", 12).attr("height", 12).attr("transform", `rotate(45 ${x(d.est)} ${cy})`).attr("fill", col).attr("stroke", C.sky).attr("stroke-width", 2);
       else row.append("circle").attr("cx", x(d.est)).attr("cy", cy).attr("r", 7).attr("fill", col).attr("stroke", C.sky).attr("stroke-width", 2);
       row.append("text").attr("class", "lbl-strong halo").attr("x", x(d.hi) + 10).attr("y", cy + 5).style("font-size", fs(14)).text(pct(d.est));
-      if (step === 3 && d.note && !narrow) row.append("text").attr("class", "lbl halo").attr("x", x(d.est)).attr("y", cy - 16).attr("text-anchor", "middle").attr("fill", C.glow).text(d.note);
+      if (step >= 3 && d.note && !narrow) g.append("text").attr("class", "lbl halo").attr("x", x(d.est)).attr("y", cy - 16).attr("text-anchor", "middle").attr("fill", step === 3 ? C.glow : C.haze).text(d.note);
       row.append("rect").attr("x", -m.l).attr("y", i * rowH).attr("width", w).attr("height", rowH).attr("fill", "transparent")
         .on("pointerenter pointermove", ev => showTip(`<div class="t-h">${d.label}</div><div>${pct(d.est)}, range ${pct(d.lo)} to ${pct(d.hi)}</div>`, ev.clientX, ev.clientY)).on("pointerleave", hideTip);
     });
