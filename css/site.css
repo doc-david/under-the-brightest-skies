@@ -339,3 +339,5 @@ td.num, th.num { text-align: right; }
 .back .table-view summary { font-weight: 700; color: var(--star); padding: 0 0 4px; }
 .back .table-view h4 { margin: 16px 0 6px; }
 .back .table-view .tw + .tw { margin-top: 10px; }
+/* 4.14: text one step larger on laptop and desktop screens (chart text is sized in the script with fs) */
+@media (min-width: 821px) { html { font-size: 112.5%; } .axis text { font-size: 13.5px; } .lbl, .lbl-strong { font-size: 14.5px; } .chart-note { font-size: 14px; } .tcard { width: 17.75rem; } }

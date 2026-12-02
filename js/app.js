@@ -18,6 +18,7 @@ function showTip(html, x, y) {
 function hideTip() { tip.classed("on", false); }
 // A step change redraws the chart, which removes the mark under the pointer before it can report the pointer leaving. Scrolling clears the tooltip instead.
 window.addEventListener("scroll", hideTip, { passive: true });
+const fs = px => (window.innerWidth > 820 ? Math.round(px * 2.25) / 2 : px) + "px";   // chart text, one step larger on wide screens to match the styles
 const fmtInt = d3.format(","), f1 = d => d.toFixed(1), fmtK = d => "$" + Math.round(d / 1000) + "K" + (d >= 250000 ? "+" : ""), pctUp = (a, b) => "+" + Math.round((b / a - 1) * 100) + "%";
 
 /* ---------------- Data ---------------- */
@@ -75,7 +76,7 @@ function TractMap(el, opts) {
       gB.selectAll("path.r").data([roadsGeo]).join("path").attr("class", "r").attr("d", path).attr("fill", "none").attr("stroke", "rgba(238,232,216,0.42)").attr("stroke-width", w < 520 ? 0.7 : 1).attr("stroke-linejoin", "round");
       gO.selectAll("path").data([lowMesh]).join("path").attr("d", path).attr("fill", "none").attr("stroke", C.star).attr("stroke-width", 1.4).attr("stroke-linejoin", "round");
       const labs = CITY.filter(c => c[3] === 1 || (w >= 560 && !opts.small));
-      gL.selectAll("g").data(labs, c => c[0]).join(enter => { const g = enter.append("g"); g.append("circle").attr("r", c => c[3] === 1 ? 2.5 : 1.8).attr("fill", c => c[3] === 1 ? C.star : C.haze).attr("stroke", C.sky).attr("stroke-width", 1.5); g.append("text").attr("class", c => c[3] === 1 ? "lbl-strong halo" : "lbl halo").style("font-size", c => c[3] === 1 ? "13px" : "11.5px").style("stroke-width", c => c[3] === 1 ? null : "2.5px").attr("x", 7).attr("y", 4).text(c => c[0]); return g; })
+      gL.selectAll("g").data(labs, c => c[0]).join(enter => { const g = enter.append("g"); g.append("circle").attr("r", c => c[3] === 1 ? 2.5 : 1.8).attr("fill", c => c[3] === 1 ? C.star : C.haze).attr("stroke", C.sky).attr("stroke-width", 1.5); g.append("text").attr("class", c => c[3] === 1 ? "lbl-strong halo" : "lbl halo").style("font-size", c => c[3] === 1 ? fs(13) : fs(11.5)).style("stroke-width", c => c[3] === 1 ? null : "2.5px").attr("x", 7).attr("y", 4).text(c => c[0]); return g; })
         .attr("transform", c => { const p = proj([c[1], c[2]]); return `translate(${p[0]},${p[1]})`; });
       const lg = gL.selectAll("g").nodes(); lg.forEach(n => { const t = n.querySelector("text"); t.setAttribute("x", 7); t.setAttribute("text-anchor", "start"); });
       lg.forEach(a => lg.forEach(b => { if (a === b || a.__data__[1] > b.__data__[1]) return; const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); if (ra.width && ra.right > rb.left - 2 && ra.left < rb.right && ra.bottom > rb.top && ra.top < rb.bottom) { const t = a.querySelector("text"); t.setAttribute("x", -7); t.setAttribute("text-anchor", "end"); } }));
@@ -114,21 +115,21 @@ function Forest(el) {
   let step = 0;
   function render() {
     const { w, h } = size(el); svg.attr("width", w).attr("height", h); svg.selectAll("*").remove();
-    const narrow = w < 560, m = { t: 18, r: narrow ? 44 : 64, b: 30, l: narrow ? 4 : Math.min(250, w * 0.33) }, iw = w - m.l - m.r, n = EV.length;
+    const narrow = w < 560, m = { t: 18, r: narrow ? 44 : 64, b: 30, l: narrow ? 4 : Math.min(270, Math.max(240, w * 0.33)) }, iw = w - m.l - m.r, n = EV.length;
     const rowH = Math.min(narrow ? 70 : 96, (h - m.t - m.b) / n), x = d3.scaleLinear().domain([0.96, 1.6]).range([0, iw]), g = svg.append("g").attr("transform", `translate(${m.l},${m.t})`);
     [1, 1.25, 1.5].forEach(t => {
       g.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", t === 1 ? -6 : 0).attr("y2", n * rowH).attr("stroke", t === 1 ? C.star : C.rule).attr("stroke-width", t === 1 ? 1.5 : 1);
-      g.append("text").attr("x", x(t)).attr("y", n * rowH + 18).attr("text-anchor", "middle").attr("font-size", 12).attr("fill", C.muted).text(t === 1 ? "Same" : pct(t));
+      g.append("text").attr("x", x(t)).attr("y", n * rowH + 18).attr("text-anchor", "middle").style("font-size", fs(12)).attr("fill", C.muted).text(t === 1 ? "Same" : pct(t));
     });
     EV.forEach((d, i) => {
       const mind = d.grp === "mind", col = step === 0 ? C.sat : step === 1 ? C.star : mind ? C.sodium : C.sat;
       const cy = i * rowH + (narrow ? rowH * 0.66 : rowH / 2), row = g.append("g").attr("opacity", step === 0 ? 0.6 : step === 1 || mind ? 1 : step === 3 ? 0.85 : 0.45);
       if (narrow) { const t = row.append("text").attr("class", "lbl-strong halo").attr("x", 0).attr("y", cy - 20).text(d.label); if (d.per) t.append("tspan").attr("class", "lbl").attr("font-weight", 400).text(", " + d.cmp); }
-      else { row.append("text").attr("class", "lbl-strong").attr("x", -16).attr("y", d.per ? cy - 2 : cy + 5).attr("text-anchor", "end").style("font-size", "14px").text(d.label); if (d.per) row.append("text").attr("class", "lbl").attr("x", -16).attr("y", cy + 15).attr("text-anchor", "end").style("font-size", "12px").text(d.cmp); }
+      else { row.append("text").attr("class", "lbl-strong").attr("x", -16).attr("y", d.per ? cy - 2 : cy + 5).attr("text-anchor", "end").style("font-size", fs(14)).text(d.label); if (d.per) row.append("text").attr("class", "lbl").attr("x", -16).attr("y", cy + 15).attr("text-anchor", "end").style("font-size", fs(12)).text(d.cmp); }
       row.append("line").attr("x1", x(d.lo)).attr("x2", x(d.hi)).attr("y1", cy).attr("y2", cy).attr("stroke", col).attr("stroke-width", 2.5).attr("stroke-linecap", "round");
       if (d.per) row.append("rect").attr("x", x(d.est) - 6).attr("y", cy - 6).attr("width", 12).attr("height", 12).attr("transform", `rotate(45 ${x(d.est)} ${cy})`).attr("fill", col).attr("stroke", C.sky).attr("stroke-width", 2);
       else row.append("circle").attr("cx", x(d.est)).attr("cy", cy).attr("r", 7).attr("fill", col).attr("stroke", C.sky).attr("stroke-width", 2);
-      const ann = (step === 2 || step === 4) && i === 0 && !narrow, vt = row.append("text").attr("class", "lbl-strong halo").attr("x", x(d.hi) + 10).attr("y", cy + 5).style("font-size", "14px").text(ann ? pct(d.est).slice(1) : pct(d.est));
+      const ann = (step === 2 || step === 4) && i === 0 && !narrow, vt = row.append("text").attr("class", "lbl-strong halo").attr("x", x(d.hi) + 10).attr("y", cy + 5).style("font-size", fs(14)).text(ann ? pct(d.est).slice(1) : pct(d.est));
       if (ann) {
         vt.append("tspan").attr("font-weight", 400).attr("fill", C.glow).text(" more sleep problems under the most outdoor light");
         if (x(d.hi) + 10 + vt.node().getComputedTextLength() > iw + m.r - 6) { vt.selectAll("tspan").remove(); vt.attr("y", cy - 3); vt.append("tspan").attr("font-weight", 400).attr("fill", C.glow).text(" more sleep problems"); vt.append("tspan").attr("font-weight", 400).attr("fill", C.glow).attr("x", x(d.hi) + 10).attr("dy", 17).text("under the most outdoor light"); }
