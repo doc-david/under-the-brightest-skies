@@ -121,6 +121,7 @@ function Forest(el) {
       g.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", t === 1 ? -6 : 0).attr("y2", n * rowH).attr("stroke", t === 1 ? C.star : C.rule).attr("stroke-width", t === 1 ? 1.5 : 1);
       g.append("text").attr("x", x(t)).attr("y", n * rowH + 18).attr("text-anchor", "middle").style("font-size", fs(12)).attr("fill", C.muted).text(t === 1 ? "Same" : pct(t));
     });
+    const gPlate = g.append("g"), plate = t => { const b = t.node().getBBox(); gPlate.append("rect").attr("x", b.x - 4).attr("y", b.y - 1).attr("width", b.width + 8).attr("height", b.height + 2).attr("fill", C.sky); };   // drawn above the gridlines and below the rows
     EV.forEach((d, i) => {
       const mind = d.grp === "mind", hot = step === 3 ? !mind : mind, col = step === 0 ? C.sat : step === 1 ? C.star : hot ? C.sodium : C.sat;   // step 3 (the fourth card) turns the highlight to obesity and breast cancer
       const cy = i * rowH + (narrow ? rowH * 0.66 : rowH / 2), row = g.append("g").attr("opacity", step === 0 ? 0.6 : step === 1 || hot ? 1 : 0.45);
@@ -129,8 +130,8 @@ function Forest(el) {
       row.append("line").attr("x1", x(d.lo)).attr("x2", x(d.hi)).attr("y1", cy).attr("y2", cy).attr("stroke", col).attr("stroke-width", 2.5).attr("stroke-linecap", "round");
       if (d.per) row.append("rect").attr("x", x(d.est) - 6).attr("y", cy - 6).attr("width", 12).attr("height", 12).attr("transform", `rotate(45 ${x(d.est)} ${cy})`).attr("fill", col).attr("stroke", C.sky).attr("stroke-width", 2);
       else row.append("circle").attr("cx", x(d.est)).attr("cy", cy).attr("r", 7).attr("fill", col).attr("stroke", C.sky).attr("stroke-width", 2);
-      row.append("text").attr("class", "lbl-strong halo").attr("x", x(d.hi) + 10).attr("y", cy + 5).style("font-size", fs(14)).text(pct(d.est));
-      if (step >= 3 && d.note && !narrow) g.append("text").attr("class", "lbl halo").attr("x", x(d.est)).attr("y", cy - 16).attr("text-anchor", "middle").attr("fill", step === 3 ? C.glow : C.haze).text(d.note);
+      plate(row.append("text").attr("class", "lbl-strong halo").attr("x", x(d.hi) + 10).attr("y", cy + 5).style("font-size", fs(14)).text(pct(d.est)));
+      if (step >= 3 && d.note && !narrow) plate(g.append("text").attr("class", "lbl halo").attr("x", x(d.est)).attr("y", cy - 16).attr("text-anchor", "middle").attr("fill", step === 3 ? C.glow : C.haze).text(d.note));
       row.append("rect").attr("x", -m.l).attr("y", i * rowH).attr("width", w).attr("height", rowH).attr("fill", "transparent")
         .on("pointerenter pointermove", ev => showTip(`<div class="t-h">${d.label}</div><div>${pct(d.est)}, range ${pct(d.lo)} to ${pct(d.hi)}</div>`, ev.clientX, ev.clientY)).on("pointerleave", hideTip);
     });
