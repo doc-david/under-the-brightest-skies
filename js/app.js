@@ -102,10 +102,10 @@ function TractMap(el, opts) {
 }
 
 /* ---------------- 1. What the reviews found: pooled results, dot and whisker ---------------- */
-// Numbers as reported in each review's abstract. Depression: 0.43% (0.21 to 0.65) per 1 nW/cm2/sr, rescaled to 10 units.
+// Numbers as reported in each review's abstract. Every row compares high with low exposure. Depression: satellite-measured outdoor light, odds ratio 1.10 (1.04 to 1.17), Deprato et al. 2025.
 const EV = [
   { label: "Sleep problems", est: 1.19, lo: 1.11, hi: 1.29, cmp: "most vs. least outdoor light", src: "Xu et al. 2023, review of 7 studies", grp: "mind" },
-  { label: "Depression", est: Math.pow(1.0043, 10), lo: Math.pow(1.0021, 10), hi: Math.pow(1.0065, 10), cmp: "per 10 units of outdoor brightness", src: "Chen et al. 2024, 5 studies", grp: "mind", per: true },
+  { label: "Depression", est: 1.10, lo: 1.04, hi: 1.17, cmp: "most vs. least outdoor light", src: "Deprato et al. 2025, review of 19 studies", grp: "mind" },
   { label: "Obesity", est: 1.23, lo: 1.14, hi: 1.32, cmp: "most vs. least light, indoors and out", src: "Xu et al. 2024, 9 studies", grp: "body" },
   { label: "Breast cancer", est: 1.12, lo: 1.06, hi: 1.18, cmp: "most vs. least outdoor light", src: "Lai et al. 2021, review of 14 studies", grp: "body" }
 ];
