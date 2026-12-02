@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Under the Brightest Skies</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Chapters">
+  <a class="brand" href="#top">Under the Brightest Skies</a>
+  <ol>
+    <li><a href="#ch1"><b>1</b><span>The body</span></a></li>
+    <li><a href="#ch2"><b>2</b><span>After dark</span></a></li>
+    <li><a href="#ch3"><b>3</b><span>The stars</span></a></li>
+    <li><a href="#ch4"><b>4</b><span>Income and glow</span></a></li>
+  </ol>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</nav>
+
+<header class="hero" id="top">
+  <img src="img/denver-from-orbit.jpg" alt="Denver's street grid glowing at night, seen from orbit" data-parallax>
+  <div class="hero-copy">
+    <h1>Under the Brightest Skies</h1>
+    <p class="byline">INFO 4602, fall 2026.</p>
+  </div>
+  <p class="photo-credit">Denver at about 2:42 a.m. from the International Space Station, June 2025. Brightened for display. NASA Johnson Space Center.</p>
+</header>
+
+<main>
+<section class="prose" aria-label="Introduction">
+  <p>Throughout my life I have had the privilege to take time away from home to camp and explore the mountains around the usual suburban neighborhoods. It started with a few camping trips as a kid in Virginia and backpacking trips with my church, and it grew once my family moved to Colorado, with trips out to Crested Butte and Utah. At night, seeing the open and vast sky around me, I realized just how expansive this universe was. I have countless memories under that same night sky, like hearing friends of mine gush about the constellations they could never find from their own backyards, or sitting alone just staring for hours. The beauty of the endless stars was therapeutic in a way and is now my favorite thing to look forward to anytime I set out on another trip like that.</p>
+  <p>But that made me realize just how inaccessible seeing something like that currently is. Back home, most of it disappears into a glow, with only a few stars visible. For nearly all of human history, anyone could step outside and see a sky like that. Around Denver today, by this story's own estimate, the typical resident sees fewer than 5 of every 100 stars a natural night would show. That's a big change for bodies and minds that grew up with the dark.</p>
+  <p>My brother once wrote an essay arguing that light pollution has made religion less popular, since the cosmic awe of a full night sky tends to turn people's thoughts toward a higher being and creation. Nobody seems to have tested that. One 2024 study did find that across U.S. states, darker skies went with more wonder about the universe and more interest in astronomy. It compared whole states, not people.</p>
+  <p class="questions">So what does a night that never gets fully dark do to our health? And who still gets to see the stars?</p>
+  <p>This story follows both questions across <span data-f="nTracts"></span> Census tracts around Denver, home to <span data-f="pop"></span> million people.</p>
+</section>
+
+<section class="chapter" id="ch1" aria-labelledby="ch1-h" style="padding-top: 72px">
+  <div class="chapter-head">
+    <span class="chapter-num" aria-hidden="true">1</span>
+    <h2 id="ch1-h">Light the body notices</h2>
+    <p class="sub">What does a bright night do to sleep and mood?</p>
+  </div>
+  <div class="scrolly">
+    <figure>
+      <div class="fig-top"><span class="fig-title">How much more common each problem is under more light at night</span></div>
+      <div class="graphic" id="forest"></div>
+      <div class="fig-foot">Each dot pools several studies. Whiskers show the range each review supports (95% interval). Depression is shown per 10 nW/cm²/sr of outdoor brightness. The others compare the most-lit and least-lit groups. Sources are listed at the end.</div>
+    </figure>
+    <div class="steps">
+      <div class="step"><p>Light at night tells the body it is still day. In lab experiments it holds back melatonin, the hormone that starts sleep, and shifts the body clock.</p></div>
+      <div class="step"><p>Outside the lab, researchers compare people who live under more light at night with people who live under less. Every dot here sits to the right of the line: more light, more of the problem.</p></div>
+      <div class="step"><p>Under the most outdoor light, people report about a fifth more <strong>sleep problems</strong> than under the least. <strong>Depression</strong> rises with brightness too, about 4% for every 10 nW/cm²/sr, also known as units of brightness.</p></div>
+      <div class="step"><p>Two other health problems point the same way, shown here in gray. The weight result mixes indoor and outdoor light.</p></div>
+      <div class="step"><p>Of course, correlation does not mean causation. Many of these results could also come from the general factors of bright places. They tend to be in cities, where a larger population lives, including more lower-income residents, and where there is more traffic and noise. Studies cannot fully separate those things from the light. It's important to keep factors like these in mind throughout this story.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch2" aria-labelledby="ch2-h">
+  <div class="chapter-head">
+    <span class="chapter-num" aria-hidden="true">2</span>
+    <h2 id="ch2-h">Denver after dark</h2>
+    <p class="sub">How bright do nights get across the Denver area?</p>
+  </div>
+  <div class="scrolly">
+    <figure>
+      <div class="filters" role="group" aria-label="Choose what the map shows">
+        <span class="seg"><button type="button" id="v-light" aria-pressed="true">Night lights</button><button type="button" id="v-inc" aria-pressed="false">Household income</button></span>
+        <label class="ctl"><input type="checkbox" id="low-toggle"> Outline the lowest-income fifth</label>
+      </div>
+      <div class="graphic tractmap" id="map1"></div>
+      <div class="fig-foot has-legend"><span id="map-legend"></span> <span class="src">Lights: Chen et al. satellite composite, 2024. Income: Census Bureau, 2020 to 2024. Roads: Census Bureau.</span></div>
+    </figure>
+    <div class="steps">
+      <div class="step"><p>This is the Denver area in 2024 as a satellite sees it at night. Downtown Denver and the airport burn brightest, and the glow follows the highways.</p></div>
+      <div class="step"><p>The sleep review saw problems climb once brightness passed 5.8 units of brightness. <strong><span data-f="pctAbove"></span>%</strong> of the metro's residents live in tracts brighter than that.</p></div>
+      <div class="step"><p>The same map by household income. Each shape is a Census tract, a neighborhood of a few thousand people. Lighter teal means higher income.</p></div>
+      <div class="step"><p>Back to the lights, with the <strong>lowest-income fifth</strong> of tracts outlined. <span data-f="lowIn"></span> of those <span data-f="lowN"></span> tracts are among the brightest 40% in the metro.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="chapter" id="ch3" aria-labelledby="ch3-h">
+  <div class="chapter-head">
+    <span class="chapter-num" aria-hidden="true">3</span>
+    <h2 id="ch3-h">The stars each neighborhood keeps</h2>
+    <p class="sub">Who lives under the brightest skies?</p>
+  </div>
+  <div class="scrolly">
+    <figure>
+      <div class="filters" role="group" aria-label="Choose how to group residents">
+        <span class="seg"><button type="button" id="w-group" aria-pressed="true">By race and ethnicity</button><button type="button" id="w-income" aria-pressed="false">By income</button></span>
+        <span class="badge">Star windows are estimates</span>
+      </div>
+      <div class="graphic" id="groups"></div>
+      <div class="fig-foot">Bars: measured satellite brightness in 2024 (nW/cm²/sr), weighted by where people live. Windows: the stars that should still show there, estimated from Colorado Globe at Night reports. Point at a window to see it larger.</div>
+    </figure>
+    <div class="steps">
+      <div class="step"><p>Each window is the same patch of sky. The top one is a natural dark night with <span data-f="sNat"></span> stars. The rest show roughly what is left where each group lives, and the bar is the measured brightness there.</p></div>
+      <div class="step"><p><span data-f="topG"></span> residents live where the ground is brightest: <strong><span data-f="ratio"></span> times</strong> as bright as where <span data-f="botG"></span> residents live. Everyone has lost most of the sky, about <span data-f="sTop"></span> stars against <span data-f="sBot"></span>.</p></div>
+      <div class="step"><p>Group the same people by neighborhood income and the gap widens. The lowest-income fifth of tracts is <strong><span data-f="ratioInc"></span> times</strong> as bright as the highest, <span data-f="f0b"></span> against <span data-f="f4b"></span>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="ch4" aria-labelledby="ch4-h">
+  <div class="chapter-head">
+    <span class="chapter-num" aria-hidden="true">4</span>
+    <h2 id="ch4-h">Where income meets the glow</h2>
+    <p class="sub">Does the night get darker as income rises?</p>
+  </div>
+  <div class="scrolly">
+    <figure>
+      <div class="filters" role="group" aria-label="Filter tracts">
+        <button class="chip" id="chip-a" aria-pressed="true"><span class="sw" style="background:var(--lav)"></span>Mostly residents of color</button>
+        <button class="chip" id="chip-b" aria-pressed="true"><span class="sw" style="background:var(--teal)"></span>Mostly white residents</button>
+        <span class="count" id="sel-count" aria-live="polite"></span>
+      </div>
+      <div class="split">
+        <div id="scatter"></div>
+        <div id="map3" class="tractmap"></div>
+      </div>
+      <div class="fig-foot">Each dot is a Census tract. Its glow grows with its brightness. Brightness is on a square-root scale so the dim tracts spread out. Incomes above $250,000 are recorded as $250,000.</div>
+    </figure>
+    <div class="steps">
+      <div class="step"><p>Each dot is a tract: income across, night brightness up. The cloud slopes down. Higher income, darker nights.</p></div>
+      <div class="step"><p>Select the bright, low-income corner: <span data-f="corner"></span> tracts in the lowest-income fifth that are also brighter than three-quarters of the metro. The map shows where they are.</p></div>
+      <div class="step"><p>Now keep only the tracts where most residents are people of color. They crowd toward the low-income, bright corner. At the same income they are about as bright as other tracts, so here the gap by race follows the gap by income.</p></div>
+      <div class="step"><p>Your turn. Drag a box on the chart, or point at a tract on the map to find its dot.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ending endsky-wrap" id="endsky-wrap" aria-labelledby="end-h">
+  <div class="endsky-stick" aria-hidden="true"><canvas id="endsky"></canvas><div class="endsky-hud"><b id="es-count"></b><span id="es-label"></span></div></div>
+  <div class="endsky-text">
+  <h2 id="end-h">What the gap could mean</h2>
+  <p>The research says more light at night goes with worse sleep and lower mood. The map says that light is not shared evenly: around Denver the brightest nights sit over the neighborhoods with the least money.</p>
+  <p>Nobody has measured how the people in these tracts sleep or feel, so this story cannot say the light is harming them. It can say they carry more of a known risk, and that they have fewer ways to buy their way out of it, like blackout curtains or a move to a darker street.</p>
+  <p id="end-bright">Light keeps people safe at night, and that should come first. It is also the rare kind of pollution that stops the moment it is switched off. Streetlights that point down keep their light on the street, where people need it, instead of in the sky. Warmer bulbs give off less of the blue light that scatters across the sky and keeps bodies awake. Some cities go further and dim their lights late at night, when the streets are nearly empty. These work the same in every neighborhood.</p>
+  <p>I would never trade safety for stars. But I know how freeing those dark nights felt, and I wish more people around Denver got the chance to feel it.</p>
+  <p class="last">The stars I saw on those camping trips are over Denver every night too, behind the glow.</p>
+  </div>
+</section>
+
+<section class="back" aria-labelledby="how-h">
+  <h3 id="how-h">How this was made</h3>
+  <h4>Visual 1 <span>Light the body notices</span></h4>
+  <p>Pooled results from four published reviews, as their authors reported them. Depression was reported per 1 unit of brightness and is shown here per 10 units. The obesity result mixes indoor and outdoor light. None of these studies were done in Colorado, and this story makes no health measurement of its own.</p>
+  <ul>
+    <li>Xu, Y.-X., Zhang, J.-H., Tao, F.-B. &amp; Sun, Y. (2023). Association between exposure to light at night (LAN) and sleep problems: A systematic review and meta-analysis of observational studies. <i>Science of the Total Environment</i> 857: 159303. <a href="https://doi.org/10.1016/j.scitotenv.2022.159303">doi.org/10.1016/j.scitotenv.2022.159303</a></li>
+    <li>Chen, M. et al. (2024). Artificial light at night and risk of depression: a systematic review and meta-analysis. <i>Environmental Health and Preventive Medicine</i> 29: 73. <a href="https://doi.org/10.1265/ehpm.24-00257">doi.org/10.1265/ehpm.24-00257</a></li>
+    <li>Xu, Y.-X., Zhang, J.-H. &amp; Ding, W.-Q. (2024). Association of light at night with cardiometabolic disease: A systematic review and meta-analysis. <i>Environmental Pollution</i> 342: 123130. <a href="https://doi.org/10.1016/j.envpol.2023.123130">doi.org/10.1016/j.envpol.2023.123130</a></li>
+    <li>Lai, K. Y. et al. (2021). Exposure to light at night (LAN) and risk of breast cancer: A systematic review and meta-analysis. <i>Science of the Total Environment</i> 762: 143159. <a href="https://doi.org/10.1016/j.scitotenv.2020.143159">doi.org/10.1016/j.scitotenv.2020.143159</a></li>
+  </ul>
+  <h4>Visual 2 <span>Denver after dark</span></h4>
+  <p>Chen et al.'s NPP-VIIRS-like annual composite (V2) for 2024, about 500 m per pixel, averaged inside each Census tract in Adams, Arapahoe, Boulder, Broomfield, Denver, Douglas and Jefferson counties. One unit is 1 nW/cm²/sr.</p>
+  <ul>
+    <li><b>Night lights.</b> Chen, Z. et al. An extended time series of global NPP-VIIRS-like nighttime light data, V2. Harvard Dataverse. <a href="https://doi.org/10.7910/DVN/YGIVCD">doi.org/10.7910/DVN/YGIVCD</a></li>
+    <li><b>Income.</b> U.S. Census Bureau, American Community Survey 2020 to 2024 five-year estimates, table B19013.</li>
+    <li><b>Tracts and highways.</b> U.S. Census Bureau, 2023 cartographic boundary tracts; 2023 TIGER/Line primary roads.</li>
+  </ul>
+  <h4>Visual 3 <span>The stars each neighborhood keeps</span></h4>
+  <p>Group averages weight each tract by how many members of the group live there. Each lit pixel within 120 km adds sky glow that falls off with distance (Walker's law). That total was matched to <span data-f="fitN"></span> clear-night Globe at Night reports from Colorado, which explains <span data-f="fitR2"></span>% of their spread, to estimate the faintest star visible in each tract. The opening's "fewer than 5 of every 100 stars" compares those estimates, group by group, with a natural sky in the same patch. The sky behind the ending uses the same star estimate. The skyline is drawn for illustration.</p>
+  <ul>
+    <li><b>Night lights.</b> Chen, Z. et al., as in Visual 2.</li>
+    <li><b>People.</b> U.S. Census Bureau, American Community Survey 2020 to 2024 five-year estimates by tract: median household income (table B19013) and race and ethnicity (table B03002).</li>
+    <li><b>Star counts.</b> Globe at Night, citizen-science star counts, Colorado reports 2011 to 2024. <a href="https://globeatnight.org/maps-data/">globeatnight.org/maps-data</a></li>
+    <li><b>Sky glow.</b> Walker, M. F. (1977). The effects of urban lighting on the brightness of the night sky. <i>Publications of the Astronomical Society of the Pacific</i> 89: 405.</li>
+    <li><b>Star positions.</b> <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a> data by Olaf Frohn (BSD license), built on the Hipparcos-based HYG catalog.</li>
+  </ul>
+  <h4>Visual 4 <span>Where income meets the glow</span></h4>
+  <p><span data-f="nDrop"></span> tracts with under 100 residents or no published income are left out of the income charts.</p>
+  <ul>
+    <li><b>Night lights.</b> Chen, Z. et al., as in Visual 2.</li>
+    <li><b>People.</b> American Community Survey, as in Visual 3.</li>
+    <li><b>Tracts and highways.</b> U.S. Census Bureau, as in Visual 2.</li>
+  </ul>
+  <h4>Additional research</h4>
+  <ul>
+    <li>Barragan, R. C. &amp; Meltzoff, A. N. (2024). Opportunity to view the starry night sky is linked to human emotion and behavioral interest in astronomy. <i>Scientific Reports</i>. <a href="https://doi.org/10.1038/s41598-024-69920-4">doi.org/10.1038/s41598-024-69920-4</a></li>
+    <li>Zielinska-Dabkowska, K. M., Schernhammer, E. S., Hanifin, J. P. &amp; Brainard, G. C. (2023). Reducing nighttime light exposure in the urban environment to benefit human health and society. <i>Science</i>.</li>
+    <li>Helbich, M., Browning, M. &amp; Huss, A. (2020). Outdoor light at night, air pollution and depressive symptoms: A cross-sectional study in the Netherlands. <i>Science of the Total Environment</i> 744: 140914.</li>
+  </ul>
+  <h4>Limits</h4>
+  <p>A satellite measures light going up, not the light in a bedroom, and it misses much of the blue light from white LEDs. Survey estimates for small groups and single tracts carry wide margins of error.</p>
+  <details class="table-view"><summary>Data tables</summary>
+    <h4>Visual 1 <span>Light the body notices</span></h4><div class="tw" id="t-ch1"></div>
+    <h4>Visual 2 <span>Denver after dark</span></h4><div class="tw" id="t-ch2"></div>
+    <h4>Visual 3 <span>The stars each neighborhood keeps</span></h4><div class="tw" id="t-ch3"></div><div class="tw" id="t-ch3b"></div>
+    <h4>Visual 4 <span>Where income meets the glow</span></h4><div class="tw" id="t-ch4"></div>
+  </details>
+</section>
+</main>
+<div style="height: 120px"></div>
+
+<div id="tooltip" aria-hidden="true"></div>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="vendor/scrollama.min.js"></script>
+<script src="data/eq-data.js"></script>
+<script src="data/tracts-topo.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
