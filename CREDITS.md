@@ -20,5 +20,5 @@ Both were taken from the Fontsource packages, Latin subset.
 
 ## Data
 
-- Star positions: d3-celestial data by Olaf Frohn (BSD license), built on the Hipparcos-based HYG catalog.
+- Star positions: d3-celestial data by Olaf Frohn (BSD license), built on the Hipparcos-based XHIP catalog.
 - Every other source is listed at the end of the page under "How this was made".
