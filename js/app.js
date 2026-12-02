@@ -111,7 +111,7 @@ const EV = [
 ];
 const pct = v => "+" + Math.round((v - 1) * 100) + "%";
 function Forest(el) {
-  const svg = d3.select(el).append("svg").attr("role", "img").attr("aria-label", "Dot and whisker chart of pooled study results. Sleep problems and depression are highlighted as more common under more light at night. Two other health problems, shown in gray, point the same way.");
+  const svg = d3.select(el).append("svg").attr("role", "img").attr("aria-label", "Dot and whisker chart of pooled study results. Sleep problems, depression, obesity and breast cancer are each more common under more light at night.");
   let step = 0;
   function render() {
     const { w, h } = size(el); svg.attr("width", w).attr("height", h); svg.selectAll("*").remove();
@@ -122,18 +122,14 @@ function Forest(el) {
       g.append("text").attr("x", x(t)).attr("y", n * rowH + 18).attr("text-anchor", "middle").style("font-size", fs(12)).attr("fill", C.muted).text(t === 1 ? "Same" : pct(t));
     });
     EV.forEach((d, i) => {
-      const mind = d.grp === "mind", col = step === 0 ? C.sat : step === 1 ? C.star : mind ? C.sodium : C.sat;
-      const cy = i * rowH + (narrow ? rowH * 0.66 : rowH / 2), row = g.append("g").attr("opacity", step === 0 ? 0.6 : step === 1 || mind ? 1 : step === 3 ? 0.85 : 0.45);
+      const mind = d.grp === "mind", hot = step === 3 ? !mind : mind, col = step === 0 ? C.sat : step === 1 ? C.star : hot ? C.sodium : C.sat;   // step 3 (the fourth card) turns the highlight to obesity and breast cancer
+      const cy = i * rowH + (narrow ? rowH * 0.66 : rowH / 2), row = g.append("g").attr("opacity", step === 0 ? 0.6 : step === 1 || hot ? 1 : 0.45);
       if (narrow) { const t = row.append("text").attr("class", "lbl-strong halo").attr("x", 0).attr("y", cy - 20).text(d.label); if (d.per) t.append("tspan").attr("class", "lbl").attr("font-weight", 400).text(", " + d.cmp); }
       else { row.append("text").attr("class", "lbl-strong").attr("x", -16).attr("y", d.per ? cy - 2 : cy + 5).attr("text-anchor", "end").style("font-size", fs(14)).text(d.label); if (d.per) row.append("text").attr("class", "lbl").attr("x", -16).attr("y", cy + 15).attr("text-anchor", "end").style("font-size", fs(12)).text(d.cmp); }
       row.append("line").attr("x1", x(d.lo)).attr("x2", x(d.hi)).attr("y1", cy).attr("y2", cy).attr("stroke", col).attr("stroke-width", 2.5).attr("stroke-linecap", "round");
       if (d.per) row.append("rect").attr("x", x(d.est) - 6).attr("y", cy - 6).attr("width", 12).attr("height", 12).attr("transform", `rotate(45 ${x(d.est)} ${cy})`).attr("fill", col).attr("stroke", C.sky).attr("stroke-width", 2);
       else row.append("circle").attr("cx", x(d.est)).attr("cy", cy).attr("r", 7).attr("fill", col).attr("stroke", C.sky).attr("stroke-width", 2);
-      const ann = (step === 2 || step === 4) && i === 0 && !narrow, vt = row.append("text").attr("class", "lbl-strong halo").attr("x", x(d.hi) + 10).attr("y", cy + 5).style("font-size", fs(14)).text(ann ? pct(d.est).slice(1) : pct(d.est));
-      if (ann) {
-        vt.append("tspan").attr("font-weight", 400).attr("fill", C.glow).text(" more sleep problems under the most outdoor light");
-        if (x(d.hi) + 10 + vt.node().getComputedTextLength() > iw + m.r - 6) { vt.selectAll("tspan").remove(); vt.attr("y", cy - 3); vt.append("tspan").attr("font-weight", 400).attr("fill", C.glow).text(" more sleep problems"); vt.append("tspan").attr("font-weight", 400).attr("fill", C.glow).attr("x", x(d.hi) + 10).attr("dy", 17).text("under the most outdoor light"); }
-      }
+      row.append("text").attr("class", "lbl-strong halo").attr("x", x(d.hi) + 10).attr("y", cy + 5).style("font-size", fs(14)).text(pct(d.est));
       if (step === 3 && d.note && !narrow) row.append("text").attr("class", "lbl halo").attr("x", x(d.est)).attr("y", cy - 16).attr("text-anchor", "middle").attr("fill", C.glow).text(d.note);
       row.append("rect").attr("x", -m.l).attr("y", i * rowH).attr("width", w).attr("height", rowH).attr("fill", "transparent")
         .on("pointerenter pointermove", ev => showTip(`<div class="t-h">${d.label}</div><div>${pct(d.est)}, range ${pct(d.lo)} to ${pct(d.hi)}</div>`, ev.clientX, ev.clientY)).on("pointerleave", hideTip);
