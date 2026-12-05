@@ -13,7 +13,7 @@
   --lav: #9978cf;
   --font-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --step-w: min(400px, 100%);
+  --step-w: min(clamp(400px, 30vw, 560px), 100%);
   --nav-h: 40px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   color-scheme: dark;
@@ -110,7 +110,7 @@ figcaption .credit { font: 400 0.78rem var(--font-body); font-style: normal; col
 }
 .step:last-child { margin-bottom: 30vh; }
 .step.is-active { opacity: 1; border-left-color: var(--glow); }
-.step p { font: 400 1.14rem/1.5 var(--font-display); }
+.step p { font: 400 clamp(1.14rem, 0.84rem + 0.6vw, 1.5rem)/1.5 var(--font-display); }
 .step p:last-child { margin-bottom: 0; }
 .step strong { color: var(--glow); font-weight: 700; }
 .step .stat { font-weight: 700; color: var(--star); }
@@ -341,3 +341,4 @@ td.num, th.num { text-align: right; }
 .back .table-view .tw + .tw { margin-top: 10px; }
 /* 4.14: text one step larger on laptop and desktop screens (chart text is sized in the script with fs) */
 @media (min-width: 821px) { html { font-size: 112.5%; } .axis text { font-size: 13.5px; } .lbl, .lbl-strong { font-size: 14.5px; } .chart-note { font-size: 14px; } .tcard { width: 17.75rem; } }
+@media (min-width: 1501px) { .axis text { font-size: 15.5px; } .lbl, .lbl-strong { font-size: 16.5px; } .chart-note { font-size: 15.5px; } .fig-title { font-size: 1.12rem; } }
