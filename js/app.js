@@ -33,7 +33,7 @@ const lowMesh = topojson.mesh(TOPO, tractsObj, (a, b) => (a === b ? isLow(a) : i
 const roadsGeo = { type: "MultiLineString", coordinates: D.roads };
 const mags = D.stars.mags, countStars = m => d3.bisectRight(mags, m), NAT = 6.0;
 const FIFTH = ["Lowest-income fifth", "Second fifth", "Middle fifth", "Fourth fifth", "Highest-income fifth"];
-const incRamp = d3.scaleSequential(d3.interpolateRgbBasis(["#0d1719", "#174f46", "#2da892", "#b9efe2"])).domain([30000, 200000]).clamp(true);
+const incRamp = d3.scaleSequential(d3.interpolateRgbBasis(["#1f5a51", "#2b8f7e", "#5cc4ae", "#d3f6ec"])).domain([30000, 200000]).clamp(true);
 const bvColor = d3.scaleLinear().domain([-0.3, 0, 0.6, 1.0, 1.7]).range(["#9db9ff", "#cddaff", "#fff6ec", "#ffdcae", "#ffb37a"]).clamp(true);
 const p75 = d3.quantile(USED.map(d => d.l24).sort(d3.ascending), 0.75);
 const groups = D.groups.slice().sort((a, b) => b.l24 - a.l24), gTop = groups[0], gBot = groups[groups.length - 1], F5 = D.fifths;
@@ -162,7 +162,7 @@ const vL = d3.select("#v-light"), vI = d3.select("#v-inc"), lowT = document.getE
 function apply1() {
   const light = map1.mode === "light";
   vL.attr("aria-pressed", light); vI.attr("aria-pressed", !light); lowT.checked = map1.low; map1.paint();
-  const stops = light ? ["#030408", "#6b3609", "#d57c11", "#F2A33C", "#fffdf5"] : ["#0d1719", "#174f46", "#2da892", "#b9efe2"];
+  const stops = light ? ["#030408", "#6b3609", "#d57c11", "#F2A33C", "#fffdf5"] : ["#1f5a51", "#2b8f7e", "#5cc4ae", "#d3f6ec"];
   leg.html(`<span class="legend-ramp">${light ? "Dark" : "$30K"} <i style="background:linear-gradient(90deg, ${stops.join(",")})"></i> ${light ? "Bright" : "$200K or more"}</span>`);
 }
 vL.on("click", () => { map1.mode = "light"; apply1(); }); vI.on("click", () => { map1.mode = "income"; apply1(); });
@@ -202,10 +202,13 @@ function SkyRows(el, cfg) {
   function render() {
     const { w, h } = size(el); svg.attr("width", w).attr("height", h); svg.selectAll("*").remove(); winId = cfg.idBase;
     svg.append("filter").attr("id", "star-soft").attr("x", "-50%").attr("y", "-50%").attr("width", "200%").attr("height", "200%").append("feGaussianBlur").attr("stdDeviation", 1.6);
-    const rows = cfg.rows, n = rows.length, narrow = w < 560, bot = 24, rowH = narrow ? Math.min(46, (h - bot) / n) : Math.min(128, (h - bot) / n), hh = Math.max(26, rowH - (narrow ? 8 : 14));
+    const rows = cfg.rows, n = rows.length, narrow = w < 560, bot = 24, top = narrow ? 20 : 26, rowH = narrow ? Math.min(46, (h - bot - top) / n) : Math.min(128, (h - bot - top) / n), hh = Math.max(26, rowH - (narrow ? 8 : 14));
     const ww = Math.min(hh * 2.5, w * (narrow ? 0.44 : 0.4)), x0 = ww + (narrow ? 10 : 18), mR = narrow ? 8 : 86, iw = w - x0 - mR;
     const x = d3.scaleLinear().domain([0, cfg.max]).range([0, iw]), barY = narrow ? 21 : hh / 2 + 2, hiOn = step >= 1, refM = d3.max(rows.filter(r => !r.natural), r => r.m), baseM = d3.min(rows.filter(r => !r.natural), r => r.m);
-    const y0b = rows.findIndex(r => !r.natural) * rowH, gAx = svg.append("g").attr("transform", `translate(${x0},0)`);
+    const root = svg.append("g").attr("transform", `translate(0,${top})`);
+    svg.append("text").attr("class", "lbl-strong").attr("x", 0).attr("y", top - (narrow ? 7 : 10)).text(narrow ? "Stars seen" : "Stars they can still see");
+    svg.append("text").attr("class", "lbl-strong").attr("x", x0).attr("y", top - (narrow ? 7 : 10)).text(narrow ? "Night brightness" : "How bright the night is where they live");
+    const y0b = rows.findIndex(r => !r.natural) * rowH, gAx = root.append("g").attr("transform", `translate(${x0},0)`);
     gAx.append("text").attr("class", "chart-note").attr("x", 0).attr("y", n * rowH + 12).text(narrow ? "Brightness (nW/cm²/sr)" : "Satellite brightness (nW/cm²/sr)");
     if (cfg.avg != null) { const bb = narrow ? 8 : Math.min(12, hh * 0.2); gAx.append("line").attr("x1", x(cfg.avg)).attr("x2", x(cfg.avg)).attr("y1", y0b + barY - 4).attr("y2", (n - 1) * rowH + barY + bb + 4).attr("stroke", "#3A4058").attr("stroke-width", 1); }
     if (cfg.avg != null) gAx.append("text").attr("class", "lbl halo").attr("x", x(cfg.avg) + (narrow ? 0 : 6)).attr("y", narrow ? y0b - 4 : y0b + barY - 12).attr("text-anchor", narrow ? "middle" : "start").text((narrow ? "Metro " : "Metro average ") + f1(cfg.avg));
@@ -213,15 +216,15 @@ function SkyRows(el, cfg) {
     zoomI = null;
     const zoom = (i, lostRef) => {
       svg.selectAll("g.zoom").remove(); zoomI = i; if (i == null) return;
-      const r = rows[i], f = Math.min(narrow ? 4 : 2.3, (w - 4) / ww), W2 = ww * f, H2 = hh * f, cy0 = i * rowH + hh / 2, zy = Math.max(2, Math.min(h - H2 - 2, cy0 - H2 / 2));
-      const gz = svg.append("g").attr("class", "zoom").attr("pointer-events", "none");
+      const r = rows[i], f = Math.min(narrow ? 4 : 2.3, (w - 4) / ww), W2 = ww * f, H2 = hh * f, cy0 = i * rowH + hh / 2, zy = Math.max(2 - top, Math.min(h - top - H2 - 2, cy0 - H2 / 2));
+      const gz = root.append("g").attr("class", "zoom").attr("pointer-events", "none");
       gz.append("rect").attr("x", 1).attr("y", zy).attr("width", W2).attr("height", H2).attr("rx", 5).attr("fill", C.sky).attr("stroke", C.sky).attr("stroke-width", 12);
       skyWindow(gz, 1, zy, W2, H2, r.m, r.natural ? 0 : glowOf(r.v), lostRef, Math.max(0.6, Math.min(1.15, hh / 90)) * f * 0.8);
       gz.append("text").attr("class", "lbl-strong halo").attr("x", 13).attr("y", zy + 22).text(r.label).append("tspan").attr("class", "lbl").attr("font-weight", 400).text(`, about ${fmtInt(countStars(r.m))} stars`);
       if (!RM) { gz.style("transform-box", "fill-box").style("transform-origin", `0% ${Math.round(100 * (cy0 - zy) / H2)}%`); gz.node().animate([{ opacity: 0, transform: `scale(${(1 / f).toFixed(3)})` }, { opacity: 1, transform: "scale(1)" }], { duration: 200, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }); }
     };
     rows.forEach((r, i) => {
-      const y = i * rowH, g = svg.append("g").attr("transform", `translate(0,${y})`), hi = hiOn && r.hi, colr = !hiOn || !cfg.highlight ? C.sat : hi === "a" ? C.sodium : hi === "b" ? C.teal : C.sat;
+      const y = i * rowH, g = root.append("g").attr("transform", `translate(0,${y})`), hi = hiOn && r.hi, colr = !hiOn || !cfg.highlight ? C.sat : hi === "a" ? C.sodium : hi === "b" ? C.teal : C.sat;
       const lostRef = hiOn && !r.natural ? baseM : null;
       skyWindow(g, 0, 0, ww, hh, r.m, r.natural ? 0 : glowOf(r.v), lostRef);
       g.append("rect").attr("width", ww).attr("height", hh).attr("fill", "transparent").style("cursor", "zoom-in")
@@ -236,7 +239,7 @@ function SkyRows(el, cfg) {
       if (r.natural) { if (!narrow) gr.append("text").attr("class", "lbl").attr("y", barY + 10).text(`${stars}. No artificial light`); return; }
       if (r.v0 == null) {
         const xe = x(r.v), b = narrow ? 8 : Math.min(12, hh * 0.2);
-        gr.append("path").attr("d", `M0 ${barY}H${xe - 3}Q${xe} ${barY} ${xe} ${barY + 3}V${barY + b - 3}Q${xe} ${barY + b} ${xe - 3} ${barY + b}H0Z`).attr("fill", colr);
+        gr.append("path").attr("d", `M0 ${barY}H${xe - 3}Q${xe} ${barY} ${xe} ${barY + 3}V${barY + b - 3}Q${xe} ${barY + b} ${xe - 3} ${barY + b}H0Z`).attr("fill", C.sodium);
         const xa0 = cfg.avg != null ? x(cfg.avg) : -99;
         gr.append("text").attr("class", "lbl-strong halo").attr("x", xa0 > xe - 2 && xa0 < xe + 46 ? xa0 + 7 : xe + 7).attr("y", barY + b - 1).text(f1(r.v));
         if (cfg.avg != null && (x(cfg.avg) < xe || i === rows.findIndex(q => !q.natural))) { const xa = x(cfg.avg), first = i === rows.findIndex(q => !q.natural); gr.append("line").attr("x1", xa).attr("x2", xa).attr("y1", barY - (first && !narrow ? 20 : 4)).attr("y2", barY + b + 4).attr("stroke", C.sky).attr("stroke-width", 4); gr.append("line").attr("x1", xa).attr("x2", xa).attr("y1", barY - (first && !narrow ? 20 : 4)).attr("y2", barY + b + 4).attr("stroke", C.star).attr("stroke-width", 1.5); }
@@ -253,8 +256,8 @@ function SkyRows(el, cfg) {
     });
     if (hiOn && cfg.annot && !narrow) {
       const ia = rows.findIndex(r => r.hi === "a"), ib = rows.findIndex(r => r.hi === "b"), ya = ia * rowH + barY + 6, yb = ib * rowH + barY + 6, bx = x0 + iw + 34;
-      svg.append("path").attr("d", `M${bx - 8} ${ya}H${bx}V${yb}H${bx - 8}`).attr("fill", "none").attr("stroke", C.glow).attr("stroke-width", 2);
-      svg.append("text").attr("class", "lbl-strong").attr("x", bx + 8).attr("y", (ya + yb) / 2 + 5).attr("font-size", 16).text(cfg.annot);
+      root.append("path").attr("d", `M${bx - 8} ${ya}H${bx}V${yb}H${bx - 8}`).attr("fill", "none").attr("stroke", C.glow).attr("stroke-width", 2);
+      root.append("text").attr("class", "lbl-strong").attr("x", bx + 8).attr("y", (ya + yb) / 2 + 5).attr("font-size", 16).text(cfg.annot);
     }
   }
   render();
@@ -300,12 +303,12 @@ function Linked(scEl, mapEl) {
     gHalo.selectAll("circle").data(USED, d => d.id).join("circle").attr("cx", d => x(d.inc)).attr("cy", d => y(d.l24)).attr("r", haloR).attr("fill", col);
     brush.extent([[0, 0], [iw, ih]]); gBrush.call(brush).call(brush.move, null);
     gBrush.selectAll(".selection").attr("fill", C.star).attr("fill-opacity", 0.06).attr("stroke", C.star).attr("stroke-opacity", 0.5);
-    gDots.selectAll("circle").data(USED, d => d.id).join("circle").attr("cx", d => x(d.inc)).attr("cy", d => y(d.l24)).attr("fill", col).attr("stroke", C.sky).attr("stroke-width", 1)
+    gDots.selectAll("circle").data(USED, d => d.id).join("circle").attr("cx", d => x(d.inc)).attr("cy", d => y(d.l24)).attr("fill", d => d.maj ? C.lav : C.sky).attr("stroke", C.sky).attr("stroke-width", d => d.maj ? 1 : 1.5)
       .on("pointerenter", (ev, d) => { hot = d.id; map.hot = d.id; tractTip(d, ev, "both"); paint(); }).on("pointermove", (ev, d) => tractTip(d, ev, "both")).on("pointerleave", () => { hot = null; map.hot = null; hideTip(); paint(); });
     map.render(); paint();
   }
   function paint(fromMap) {
-    gDots.selectAll("circle").attr("opacity", d => !shown(d) ? 0 : active(d) ? 0.95 : 0.16).style("pointer-events", d => shown(d) ? null : "none").attr("r", d => hot === d.id ? 7 : 3).attr("stroke", d => hot === d.id ? C.star : C.sky);
+    gDots.selectAll("circle").attr("opacity", d => !shown(d) ? 0 : active(d) ? 0.95 : 0.16).style("pointer-events", d => shown(d) ? null : "none").attr("r", d => hot === d.id ? 7 : d.maj ? 3 : 3.2).attr("stroke", d => hot === d.id ? C.star : d.maj ? C.sky : C.teal);
     gHalo.selectAll("circle").attr("opacity", d => active(d) ? 0.075 : 0);
     gDots.selectAll("circle").filter(d => hot === d.id).raise();
     map.dim = d => !active(d);
